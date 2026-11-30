@@ -3,7 +3,8 @@ import { BasePage } from "./base-page";
 
 /** Описывает страницу 'Компоненты'. */
 export class ComponentPage extends BasePage {
-  /** Инициализация объекта страницы.
+  /**
+   * Инициализация объекта страницы.
    *
    * @param page Объект страницы playwright Page.
    */

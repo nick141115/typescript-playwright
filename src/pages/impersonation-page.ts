@@ -14,7 +14,8 @@ export class ImpersonationPage extends BasePage {
   /** Выпадающая строка с нужным сотрудником под имперсонацию. */
   private readonly searchResultsSelector: string = ".ui-menu-item-wrapper";
 
-  /** Имперсонироваться за другого пользователя.
+  /**
+   * Имперсонироваться за другого пользователя.
    *
    * @param fullName Полные ФИО сотрудника.
    */

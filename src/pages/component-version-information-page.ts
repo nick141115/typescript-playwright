@@ -3,7 +3,8 @@ import { BasePage } from "./base-page";
 
 /** Описывает страницу информации о версии компонента. */
 export class ComponentVersionInformationPage extends BasePage {
-  /** Инициализация объекта страницы.
+  /**
+   * Инициализация объекта страницы.
    *
    * @param page Объект страницы playwright Page.
    */
