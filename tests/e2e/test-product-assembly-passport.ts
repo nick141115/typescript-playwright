@@ -183,7 +183,7 @@ export class TestProductAssemblyPassport extends BaseTest {
     await this.productAssemblyInformationPage.checkTableTextValues(this.TABLE_VALUES_FIRST);
     await this.productAssemblyInformationPage.checkText({ pageText: tempTextComponentsFound, visible: false });
 
-    // 5. Нажать Х (очистить)", async () => {
+    // 5. Нажать Х (очистить)
     await this.productAssemblyInformationPage.clickOnCrossIcon();
     await this.productAssemblyInformationPage.checkComboBoxInFilter(UITextElements.COMPONENT_TYPE);
     await this.productAssemblyInformationPage.checkTableTextValues(this.TABLE_VALUES_WITHOUT_FILTER);

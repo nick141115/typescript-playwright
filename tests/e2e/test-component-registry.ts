@@ -8,14 +8,14 @@ import { Versions } from "../../src/constants/versions";
 
 /** Реестр компонентов. */
 export class TestComponentRegistry extends BaseTest {
-  private readonly SHOW_ALL_COMPONENTS = "Показать все компоненты";
+  private readonly SHOW_ALL_COMPONENTS: string = "Показать все компоненты";
 
   /** Реестр компонентов, отображение. */
   public async testComponentRegistryDisplay(): Promise<void> {
     const fourPointFivePointZero: string = "4.5.0";
     const systemIoPipelines: string = "System.IO.Pipelines";
     const fourPointFive: string = "4.5";
-    const fourPointfivePointTwo: string = "4.5.2";
+    const fourPointFivePointTwo: string = "4.5.2";
     const textDefault: string = "default";
 
     // 1. Пользователь авторизован в сервисе, открыт реестр компонентов, отсутствуют избранные компоненты
@@ -26,7 +26,7 @@ export class TestComponentRegistry extends BaseTest {
     await this.componentPage.checkLinksCount(this.SHOW_ALL_COMPONENTS, 1);
 
     // 3. Нажать "Показать все компоненты"
-    const listFirstPart = [
+    const listFirstPart: string[] = [
       "minipass-pipeline",
       Components.PIP,
       "Pipelines.Sockets.Unofficial",
@@ -34,7 +34,12 @@ export class TestComponentRegistry extends BaseTest {
       "python3-pip",
       systemIoPipelines,
     ];
-    const listSecondPart = ["System.IO.Pipes", "System.IO.Pipes.AccessControl", "unpipe", "WireMock.Net.OpenApiParser"];
+    const listSecondPart: string[] = [
+      "System.IO.Pipes",
+      "System.IO.Pipes.AccessControl",
+      "unpipe",
+      "WireMock.Net.OpenApiParser",
+    ];
 
     await this.componentPage.clickOnLink(this.SHOW_ALL_COMPONENTS);
     await this.componentPage.checkTextTotalComponentsWithAnyNumber();
@@ -43,14 +48,14 @@ export class TestComponentRegistry extends BaseTest {
     await this.componentPage.checkTableComponentsOrProducts([...listFirstPart, ...listSecondPart]);
 
     // 4. В списке выбрать любой компонент и раскрыть экспандер
-    const listOfVersions = ["8.0", "7.0", "6.0", "5.0", fourPointFive];
+    const listOfVersions: string[] = ["8.0", "7.0", "6.0", "5.0", fourPointFive];
 
     await this.componentPage.clickOnExpander(systemIoPipelines);
     await this.componentPage.checkFavoritesIndicator(15);
     await this.componentPage.checkTableComponentsOrProducts([...listFirstPart, ...listOfVersions, ...listSecondPart]);
 
     // 5. В списке выбрать любую версию компонента и раскрыть экспандер
-    const listOfPackages = ["4.5.3", fourPointfivePointTwo, fourPointFivePointZero];
+    const listOfPackages: string[] = ["4.5.3", fourPointFivePointTwo, fourPointFivePointZero];
 
     await this.componentPage.clickOnExpander(fourPointFive);
     await this.componentPage.checkFavoritesIndicator(18);
@@ -62,7 +67,7 @@ export class TestComponentRegistry extends BaseTest {
     ]);
 
     // 6. В списке выбрать любой пакет компонента и раскрыть экспандер
-    const listOfAssemblies = [textDefault];
+    const listOfAssemblies: string[] = [textDefault];
 
     await this.componentPage.clickOnExpander(fourPointFivePointZero);
     await this.componentPage.checkFavoritesIndicator(19);
@@ -82,7 +87,7 @@ export class TestComponentRegistry extends BaseTest {
 
     // 9. Нажать на любой пакет компонента
     await this.componentPage.checkHref(
-      fourPointfivePointTwo,
+      fourPointFivePointTwo,
       "/components/componentPackage/nuget__System_IO_Pipelines__4_5_2",
     );
 
@@ -210,7 +215,7 @@ export class TestComponentRegistry extends BaseTest {
     await this.componentPage.clickOnComboBoxInFilter(UITextElements.TECHNICAL_RADAR_AREA);
 
     // 3. В фильтре 'Зона техрадара' выбрать одно любое значение
-    const value = [Components.BASH];
+    const value: string[] = [Components.BASH];
 
     await this.componentPage.checkTextTotalComponentsWithAnyNumber();
     await this.componentPage.clickOnElementInComboBoxInFilter(RadarAreaValues.RECOMMENDED);

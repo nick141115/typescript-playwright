@@ -174,7 +174,7 @@ export class TestProductPassport extends BaseTest {
 
   /** Фильтр 'Компонентный состав', паспорт продукта, вкладка 'Версии'. */
   async testProductPassportFilterComponentCompositionVersionsTab(): Promise<void> {
-    // 1. Пользователь авторизован в сервисе АР, открыт паспорт продукта → вкладка 'Версии', открыт блок фильтра'
+    // 1. Пользователь авторизован в сервисе АР, открыт паспорт продукта → вкладка 'Версии', открыт блок фильтра
     await this.componentPage.clickOnLinkProducts();
     await this.productPage.clickOnLink(UITextElements.ALL_PRODUCTS);
     await this.productPage.clickOnLink(Products.COORDINATOR_HW_5);
@@ -232,7 +232,7 @@ export class TestProductPassport extends BaseTest {
     await this.productInformationPage.clickOnLink(UITextElements.COMPONENT_COMPOSITION);
     await this.productInformationPage.clickOnFunnelIcon();
 
-    // 2. В фильтре 'Статус согласования' нажать на экспандер'
+    // 2. В фильтре 'Статус согласования' нажать на экспандер
     await this.productInformationPage.checkComboBoxInFilter(UITextElements.APPROVAL_STATUS);
     await this.productInformationPage.clickOnComboBoxInFilter(UITextElements.APPROVAL_STATUS);
     await this.productInformationPage.clickOnElementInComboBoxInFilter(AgreementValues.DEVIATION_IS_NOT_AGREED_UPON);
@@ -351,7 +351,7 @@ export class TestProductPassport extends BaseTest {
     await this.productInformationPage.clickOnElementInComboBoxInFilter(RadarAreaValues.RADAR_AREA_IS_UNKNOWN);
     await this.productInformationPage.checkTableTextValues(firstValues);
 
-    const tempTextComponentsFound2 = await this.productInformationPage.getTextComponentsFoundWithAnyNumber();
+    const tempTextComponentsFound2: string = await this.productInformationPage.getTextComponentsFoundWithAnyNumber();
 
     // 8. Нажать 'Сбросить фильтр'
     await this.productInformationPage.clickOnResetFiltersButton();

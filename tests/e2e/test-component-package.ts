@@ -361,7 +361,7 @@ export class TestComponentPackage extends BaseTest {
     await this.componentPackageInformationPage.fillInInputUrl(TestComponentPackage.YA_RU);
     await this.componentPackageInformationPage.checkTextInInputUrl(TestComponentPackage.YA_RU);
 
-    // 5. Нажать 'Сохранить'", async () => {
+    // 5. Нажать 'Сохранить'
     await this.componentPackageInformationPage.clickOnIconFloppyDisk();
     await this.componentPackageInformationPage.checkText({ pageText: TestComponentPackage.LINK_SAVED });
     await this.componentPackageInformationPage.checkText({ pageText: TestComponentPackage.SOURCE_CODE_IS_INTERNAL });

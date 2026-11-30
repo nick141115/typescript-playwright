@@ -44,8 +44,8 @@ export class TestComponentPassport extends BaseTest {
 
   /** Паспорт компонента, общая информация. */
   public async testComponentPassportGeneralInformation(): Promise<void> {
-    const tooltip = "Дата изменения файла в источнике хранения - Artifactory.";
-    const patternDate = /\d{2}\.\d{2}\.\d{4}\s\d{2}:\d{2}/;
+    const tooltip: string = "Дата изменения файла в источнике хранения - Artifactory.";
+    const patternDate: RegExp = /\d{2}\.\d{2}\.\d{4}\s\d{2}:\d{2}/;
 
     // 1. Предусловие: Пользователь авторизован в сервисе, открыта страница 'Компоненты' на вкладке 'Все компоненты'
     await this.impersonateAsUserWithReadOrWritePermissions(false);
@@ -634,7 +634,8 @@ export class TestComponentPassport extends BaseTest {
     });
   }
 
-  /** Проверка заголовков и значений в таблице.
+  /**
+   * Проверка заголовков и значений в таблице.
    *
    * @param firstPage Объект первой страницы.
    * @param secondPage Объект второй страницы.
