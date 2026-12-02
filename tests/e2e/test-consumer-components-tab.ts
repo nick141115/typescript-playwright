@@ -13,74 +13,101 @@ export class TestConsumerComponentsTab extends BaseTest {
   /** Вкладка 'Компоненты-потребители', сброс значений фильтров, обновление страницы. */
   public async testConsumerComponentsTabResettingFilterValuesRefreshPage(): Promise<void> {
     await allure.description(`Баг: Текст 'Всего [любое число] компонент(а/ов)' не отображается на странице.`);
+    await allure.suite(`Вкладка 'Компоненты-потребители'.`);
+    await allure.allureId("1567178");
+    await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1567178", "TestCase 1567178");
+    await allure.link(
+      "https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1568356",
+      "TASK 1568356",
+      "link",
+    );
+    await allure.severity("critical");
 
-    // 1. Предусловие: Пользователь с правами редактирования и чтения паспортов продуктов и компонентов
-    // авторизован в сервисе. Открыт реестр компонентов, выбран компонент, открыт паспорт компонента на вкладке
-    // 'Компоненты-потребители', открыт блок фильтра
-    await this.componentPage.clickOnLink(UITextElements.ALL_COMPONENTS_TAB);
-    await this.componentPage.clickOnLink(Components.ACCORDSDK);
+    await allure.step(`1. Предусловие: Пользователь с правами редактирования и чтения паспортов продуктов и 
+компонентов авторизован в сервисе. Открыт реестр компонентов, выбран компонент, открыт паспорт компонента на вкладке 
+'Компоненты-потребители', открыт блок фильтра.`, async () => {
+      await this.componentPage.clickOnLink(UITextElements.ALL_COMPONENTS_TAB);
+      await this.componentPage.clickOnLink(Components.ACCORDSDK);
 
-    await this.componentInformationPage.clickOnLink(UITextElements.CONSUMER_COMPONENTS_TAB);
-    await this.componentInformationPage.clickOnFunnelIcon();
+      await this.componentInformationPage.clickOnLink(UITextElements.CONSUMER_COMPONENTS_TAB);
+      await this.componentInformationPage.clickOnFunnelIcon();
+    });
 
-    // 2. В фильтре выбрать несколько любых значений
-    await this.applyRadarFilterAndVerify(this.componentInformationPage, this.TABLE_VALUES);
+    await allure.step(`2. В фильтре выбрать несколько любых значений.`, async () =>
+      await this.applyRadarFilterAndVerify(this.componentInformationPage, this.TABLE_VALUES));
 
-    // 3. Нажать кнопку 'Сбросить фильтр'
     let tableValues: string[] = [Components.CRYPT_PASSWORD_FORGE, RadarAreaValues.RECOMMENDED];
-    await this.clickResetFilterButton(this.componentInformationPage, tableValues);
 
-    // 4. Повторить ш.2 и обновить страницу сервиса
-    await this.applyRadarFilterAndVerify(this.componentInformationPage, this.TABLE_VALUES);
-    await this.refreshServicePage(this.componentInformationPage);
+    await allure.step(`3. Нажать кнопку 'Сбросить фильтр'.`, async () =>
+      await this.clickResetFilterButton(this.componentInformationPage, tableValues));
 
-    // 5. Повторить шаги тест-кейса для паспорта версии компонента, вкладка 'Компоненты-потребители'
-    await this.componentInformationPage.clickOnLink(UITextElements.VERSIONS_TAB);
-    await this.componentInformationPage.clickOnLink(Versions.VERSION_ACCORDSDK);
-    await this.componentInformationPage.clickOnLink(UITextElements.CONSUMER_COMPONENTS_TAB);
-    await this.componentInformationPage.clickOnFunnelIcon();
+    await allure.step(`4. Повторить ш.2 и обновить страницу сервиса.`, async () => {
+      await this.applyRadarFilterAndVerify(this.componentInformationPage, this.TABLE_VALUES);
+      await this.refreshServicePage(this.componentInformationPage);
+    });
 
-    // В фильтре выбрать несколько любых значений
-    tableValues = [Components.IPS, Versions.VERSION_ACCORDSDK, RadarAreaValues.RADAR_AREA_IS_UNKNOWN];
-    await this.applyRadarFilterAndVerify(this.componentVersionInformationPage, tableValues);
+    //
+    await allure.step(`5. Повторить шаги тест-кейса для паспорта версии компонента, вкладка 
+'Компоненты-потребители'.`, async () => {
+      await this.componentInformationPage.clickOnLink(UITextElements.VERSIONS_TAB);
+      await this.componentInformationPage.clickOnLink(Versions.VERSION_ACCORDSDK);
+      await this.componentInformationPage.clickOnLink(UITextElements.CONSUMER_COMPONENTS_TAB);
+      await this.componentInformationPage.clickOnFunnelIcon();
 
-    // Нажать кнопку 'Сбросить фильтр'
-    tableValues = [Components.CRYPT_PASSWORD_FORGE, Versions.VERSION_ONE_ONE, RadarAreaValues.RECOMMENDED];
-    await this.clickResetFilterButton(this.componentVersionInformationPage, tableValues);
+      // В фильтре выбрать несколько любых значений
+      tableValues = [Components.IPS, Versions.VERSION_ACCORDSDK, RadarAreaValues.RADAR_AREA_IS_UNKNOWN];
+      await this.applyRadarFilterAndVerify(this.componentVersionInformationPage, tableValues);
 
-    // Повторить ш.2 и обновить страницу сервиса
-    tableValues = [Components.IPS, Versions.VERSION_ACCORDSDK, RadarAreaValues.RADAR_AREA_IS_UNKNOWN];
-    await this.applyRadarFilterAndVerify(this.componentVersionInformationPage, tableValues);
-    await this.refreshServicePage(this.componentVersionInformationPage);
+      // Нажать кнопку 'Сбросить фильтр'
+      tableValues = [Components.CRYPT_PASSWORD_FORGE, Versions.VERSION_ONE_ONE, RadarAreaValues.RECOMMENDED];
+      await this.clickResetFilterButton(this.componentVersionInformationPage, tableValues);
 
-    // 6. Повторить шаги тест-кейса для паспорта конфигурации компонента, вкладка 'Компоненты-потребители'
-    await this.componentVersionInformationPage.clickOnLink(UITextElements.PACKAGES_TAB);
-    await this.componentVersionInformationPage.clickOnLink(Packages.PACKAGE_NUMBER_ACCORDSDK);
-    await this.componentPackageInformationPage.clickOnLink(UITextElements.ASSEMBLIES_BY_CONFIGURATION);
-    await this.componentPackageInformationPage.clickOnLink(UITextElements.DEFAULT_BRAND_TRUNK);
-    await this.componentAssemblyByConfigurationPage.clickOnLink(UITextElements.CONSUMER_COMPONENTS_TAB);
-    await this.componentAssemblyByConfigurationPage.clickOnFunnelIcon();
+      // Повторить ш.2 и обновить страницу сервиса
+      tableValues = [Components.IPS, Versions.VERSION_ACCORDSDK, RadarAreaValues.RADAR_AREA_IS_UNKNOWN];
+      await this.applyRadarFilterAndVerify(this.componentVersionInformationPage, tableValues);
+      await this.refreshServicePage(this.componentVersionInformationPage);
+    });
 
-    // В фильтре выбрать несколько любых значений
-    tableValues = [
-      Components.UPRNG,
-      Versions.VERSION_ONE_SIX,
-      "1.6.3.1400",
-      UITextElements.LINUX_RELEASE_ONE_SIX_X,
-      RadarAreaValues.RADAR_AREA_IS_UNKNOWN,
-    ];
-    await this.applyRadarFilterAndVerify(this.componentAssemblyByConfigurationPage, tableValues);
+    await allure.step(`6. Повторить шаги тест-кейса для паспорта конфигурации компонента, вкладка 
+'Компоненты-потребители'.`, async () => {
+      await this.componentVersionInformationPage.clickOnLink(UITextElements.PACKAGES_TAB);
+      await this.componentVersionInformationPage.clickOnLink(Packages.PACKAGE_NUMBER_ACCORDSDK);
+      await this.componentPackageInformationPage.clickOnLink(UITextElements.ASSEMBLIES_BY_CONFIGURATION);
+      await this.componentPackageInformationPage.clickOnLink(UITextElements.DEFAULT_BRAND_TRUNK);
+      await this.componentAssemblyByConfigurationPage.clickOnLink(UITextElements.CONSUMER_COMPONENTS_TAB);
+      await this.componentAssemblyByConfigurationPage.clickOnFunnelIcon();
 
-    // Нажать кнопку 'Сбросить фильтр'
-    await this.clickResetFilterButton(this.componentAssemblyByConfigurationPage, tableValues);
+      // В фильтре выбрать несколько любых значений
+      tableValues = [
+        Components.UPRNG,
+        Versions.VERSION_ONE_SIX,
+        "1.6.3.1400",
+        UITextElements.LINUX_RELEASE_ONE_SIX_X,
+        RadarAreaValues.RADAR_AREA_IS_UNKNOWN,
+      ];
+      await this.applyRadarFilterAndVerify(this.componentAssemblyByConfigurationPage, tableValues);
 
-    // Повторить ш.2 и обновить страницу сервиса
-    await this.applyRadarFilterAndVerify(this.componentAssemblyByConfigurationPage, tableValues);
-    await this.refreshServicePage(this.componentAssemblyByConfigurationPage);
+      // Нажать кнопку 'Сбросить фильтр'
+      await this.clickResetFilterButton(this.componentAssemblyByConfigurationPage, tableValues);
+
+      // Повторить ш.2 и обновить страницу сервиса
+      await this.applyRadarFilterAndVerify(this.componentAssemblyByConfigurationPage, tableValues);
+      await this.refreshServicePage(this.componentAssemblyByConfigurationPage);
+    });
   }
 
   /** Паспорт компонента, вкладка 'Компоненты-потребители', фильтр 'Зона техрадара', отображение. */
   public async testComponentPassportConsumerComponentsTabTechnicalRadarZoneFilterDisplay(): Promise<void> {
+    await allure.suite(`Вкладка 'Компоненты-потребители'.`);
+    await allure.allureId("1565398");
+    await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1565398", "TestCase 1565398");
+    await allure.link(
+      "https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1590620",
+      "TASK 1590620",
+      "link",
+    );
+    await allure.severity("normal");
+
     const listComboBoxElements: string[] = [
       RadarAreaValues.RECOMMENDED,
       RadarAreaValues.PILOTED_BY,
@@ -89,32 +116,38 @@ export class TestConsumerComponentsTab extends BaseTest {
       RadarAreaValues.RADAR_AREA_IS_UNKNOWN,
     ];
 
-    // 1. Предусловие: Пользователь с правами редактирования и чтения паспортов продуктов и компонентов авторизован в
-    // сервисе. Открыт реестр компонентов, выбран компонент и открыт его паспорт на вкладке 'Компоненты-потребители'
-    await this.componentPage.clickOnLink(UITextElements.ALL_COMPONENTS_TAB);
-    await this.componentPage.clickOnLink(Components.ACCORDSDK);
-    await this.componentInformationPage.clickOnLink(UITextElements.CONSUMER_COMPONENTS_TAB);
+    await allure.step(`1. Предусловие: Пользователь с правами редактирования и чтения паспортов продуктов и 
+компонентов авторизован в  сервисе. Открыт реестр компонентов, выбран компонент и открыт его паспорт на вкладке 
+'Компоненты-потребители'.`, async () => {
+      await this.componentPage.clickOnLink(UITextElements.ALL_COMPONENTS_TAB);
+      await this.componentPage.clickOnLink(Components.ACCORDSDK);
+      await this.componentInformationPage.clickOnLink(UITextElements.CONSUMER_COMPONENTS_TAB);
+    });
 
-    // 2. Кликнуть в поле фильтра 'Зона техрадара'
-    await this.clickOnTechRadarZoneFilterField(this.componentInformationPage, listComboBoxElements);
+    await allure.step(`2. Кликнуть в поле фильтра 'Зона техрадара'.`, async () =>
+      await this.clickOnTechRadarZoneFilterField(this.componentInformationPage, listComboBoxElements));
 
-    // 3. Повторить шаги тест-кейса для паспорта версии компонента, вкладка 'Компоненты-потребители'",
-    await this.componentInformationPage.clickOnLink(UITextElements.VERSIONS_TAB);
-    await this.componentInformationPage.clickOnLink(Versions.VERSION_ACCORDSDK);
-    await this.componentInformationPage.clickOnLink(UITextElements.CONSUMER_COMPONENTS_TAB);
+    await allure.step(`3. Повторить шаги тест-кейса для паспорта версии компонента, вкладка 
+'Компоненты-потребители'.`, async () => {
+      await this.componentInformationPage.clickOnLink(UITextElements.VERSIONS_TAB);
+      await this.componentInformationPage.clickOnLink(Versions.VERSION_ACCORDSDK);
+      await this.componentInformationPage.clickOnLink(UITextElements.CONSUMER_COMPONENTS_TAB);
 
-    // Кликнуть в поле фильтра 'Зона техрадара'
-    await this.clickOnTechRadarZoneFilterField(this.componentVersionInformationPage, listComboBoxElements);
+      // Кликнуть в поле фильтра 'Зона техрадара'
+      await this.clickOnTechRadarZoneFilterField(this.componentVersionInformationPage, listComboBoxElements);
+    });
 
-    // 4. Повторить шаги тест-кейса для паспорта конфигурации компонента, вкладка 'Компоненты-потребители'
-    await this.componentVersionInformationPage.clickOnLink(UITextElements.PACKAGES_TAB);
-    await this.componentVersionInformationPage.clickOnLink(Packages.PACKAGE_NUMBER_ACCORDSDK);
-    await this.componentPackageInformationPage.clickOnLink(UITextElements.ASSEMBLIES_BY_CONFIGURATION);
-    await this.componentPackageInformationPage.clickOnLink(UITextElements.DEFAULT_BRAND_TRUNK);
-    await this.componentAssemblyByConfigurationPage.clickOnLink(UITextElements.CONSUMER_COMPONENTS_TAB);
+    await allure.step(`4. Повторить шаги тест-кейса для паспорта конфигурации компонента, вкладка 
+'Компоненты-потребители'.`, async () => {
+      await this.componentVersionInformationPage.clickOnLink(UITextElements.PACKAGES_TAB);
+      await this.componentVersionInformationPage.clickOnLink(Packages.PACKAGE_NUMBER_ACCORDSDK);
+      await this.componentPackageInformationPage.clickOnLink(UITextElements.ASSEMBLIES_BY_CONFIGURATION);
+      await this.componentPackageInformationPage.clickOnLink(UITextElements.DEFAULT_BRAND_TRUNK);
+      await this.componentAssemblyByConfigurationPage.clickOnLink(UITextElements.CONSUMER_COMPONENTS_TAB);
 
-    // Кликнуть в поле фильтра 'Зона техрадара'
-    await this.clickOnTechRadarZoneFilterField(this.componentAssemblyByConfigurationPage, listComboBoxElements);
+      // Кликнуть в поле фильтра 'Зона техрадара'
+      await this.clickOnTechRadarZoneFilterField(this.componentAssemblyByConfigurationPage, listComboBoxElements);
+    });
   }
 
   /** Применить фильтр по зоне технического радара и проверить результаты. */

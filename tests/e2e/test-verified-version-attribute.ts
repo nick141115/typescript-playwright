@@ -15,10 +15,6 @@ export class TestVerifiedVersionAttribute extends BaseTest {
       "link",
     );
     await allure.severity("critical");
-    // await allure.epic(`Атрибут 'Верифицированная версия'.`);
-    // await allure.subSuite(`Атрибут 'Верифицированная версия'.`);
-    // await allure.description(`Атрибут 'Верифицированная версия'.`);
-    // await allure.displayName(`Атрибут 'Верифицированная версия'.`);
 
     const componentAbab: string = "abab";
     const ababVersion: string = "2.0";
