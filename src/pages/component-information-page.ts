@@ -40,7 +40,8 @@ export class ComponentInformationPage extends BasePage {
     });
   }
 
-  /** Проверить сортировку ссылок в алфавитном порядке в списке продуктов.
+  /**
+   * Проверить сортировку ссылок в алфавитном порядке в списке продуктов.
    *
    * @param listProducts Список продуктов.
    */
@@ -59,7 +60,8 @@ export class ComponentInformationPage extends BasePage {
     });
   }
 
-  /** Проверить сортировку ссылок в алфавитном порядке в списке компонентов.
+  /**
+   * Проверить сортировку ссылок в алфавитном порядке в списке компонентов.
    *
    * @param listComponents Список компонентов.
    */
@@ -86,7 +88,8 @@ export class ComponentInformationPage extends BasePage {
     });
   }
 
-  /** Проверить таблицу на вкладке 'Версии'.
+  /**
+   * Проверить таблицу на вкладке 'Версии'.
    *
    * @param listVersions Список версий.
    */
@@ -122,7 +125,8 @@ export class ComponentInformationPage extends BasePage {
     });
   }
 
-  /** Проверить текст типа компонента.
+  /**
+   * Проверить текст типа компонента.
    *
    * @param typeText Ожидаемый текст типа компонента.
    */
@@ -142,7 +146,8 @@ export class ComponentInformationPage extends BasePage {
     });
   }
 
-  /** Проверить ответственного за реализацию компонента.
+  /**
+   * Проверить ответственного за реализацию компонента.
    *
    * @param fullName ФИО ответственного за реализацию компонента.
    */
@@ -162,7 +167,8 @@ export class ComponentInformationPage extends BasePage {
     });
   }
 
-  /** Проверить владельца компонента.
+  /**
+   * Проверить владельца компонента.
    *
    * @param fullName ФИО владельца компонента.
    */
@@ -178,7 +184,8 @@ export class ComponentInformationPage extends BasePage {
     });
   }
 
-  /** Проверить технического эксперта компонента.
+  /**
+   * Проверить технического эксперта компонента.
    *
    * @param fullName ФИО технического эксперта компонента.
    */
@@ -197,7 +204,8 @@ export class ComponentInformationPage extends BasePage {
     });
   }
 
-  /** Проверить элементы в выпадающем списке типа компонента.
+  /**
+   * Проверить элементы в выпадающем списке типа компонента.
    *
    * @param elements Список элементов.
    */

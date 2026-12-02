@@ -30,7 +30,8 @@ export class ProductInformationPage extends BasePage {
     });
   }
 
-  /** Ввести в первую textarea 'Обоснование/Комментарий' текст.
+  /**
+   * Ввести в первую textarea 'Обоснование/Комментарий' текст.
    *
    * @param text Текст вводимый в textarea.
    */
@@ -42,7 +43,8 @@ export class ProductInformationPage extends BasePage {
     });
   }
 
-  /** Проверить в первой textarea 'Обоснование/Комментарий' текст.
+  /**
+   * Проверить в первой textarea 'Обоснование/Комментарий' текст.
    *
    * @param text Текст, который должен присутствовать в textarea.
    */
@@ -90,7 +92,8 @@ export class ProductInformationPage extends BasePage {
     });
   }
 
-  /** Проверить сортировку в паспорте продукта, вкладка 'Компонентный состав'.
+  /**
+   * Проверить сортировку в паспорте продукта, вкладка 'Компонентный состав'.
    *
    * @param listComponents Эталонный список компонентов.
    */
@@ -107,7 +110,8 @@ export class ProductInformationPage extends BasePage {
     });
   }
 
-  /** Проверить checkbox 'Согласование' и кликнуть на него, если он не отмечен.
+  /**
+   * Проверить checkbox 'Согласование' и кликнуть на него, если он не отмечен.
    *
    * @param marked Checkbox должен быть отмечен или нет (если 'False', то checkbox должен быть не отмечен).
    */

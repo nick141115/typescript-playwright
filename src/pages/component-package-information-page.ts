@@ -55,7 +55,8 @@ export class ComponentPackageInformationPage extends BasePage {
     );
   }
 
-  /** Проверить текст в блоке справа от текста 'Язык программирования'.
+  /**
+   * Проверить текст в блоке справа от текста 'Язык программирования'.
    *
    * @param textInChipsInput Текст в блоке справа от текста 'Язык программирования'.
    */
@@ -71,7 +72,8 @@ export class ComponentPackageInformationPage extends BasePage {
     });
   }
 
-  /** Проверить текст в блоке справа от текста 'Язык программирования'.
+  /**
+   * Проверить текст в блоке справа от текста 'Язык программирования'.
    *
    * @param titleText Текст атрибута title.
    * @param count Ожидаемое количество элементов.
@@ -93,7 +95,8 @@ export class ComponentPackageInformationPage extends BasePage {
     });
   }
 
-  /** Ввести текст в блок справа от текста 'Язык программирования'.
+  /**
+   * Ввести текст в блок справа от текста 'Язык программирования'.
    *
    * @param text Текст, который будет введён в блок справа от текста 'Язык программирования'.
    */
@@ -111,7 +114,8 @@ export class ComponentPackageInformationPage extends BasePage {
     });
   }
 
-  /** Удалить язык программирования из списка.
+  /**
+   * Удалить язык программирования из списка.
    *
    * @param nameProgrammingLanguage Название языка программирования.
    */
@@ -138,7 +142,8 @@ export class ComponentPackageInformationPage extends BasePage {
     });
   }
 
-  /** Кликнуть на иконку в виде плюса в кружочке.
+  /**
+   * Кликнуть на иконку в виде плюса в кружочке.
    *
    * @param nth Порядковый номер иконки.
    */
@@ -160,7 +165,8 @@ export class ComponentPackageInformationPage extends BasePage {
     });
   }
 
-  /** Ввести текст в input для ввода url'а на внешний/внутренний исходный код.
+  /**
+   * Ввести текст в input для ввода url'а на внешний/внутренний исходный код.
    *
    * @param text Текст, который будет введён в input для ввода url'а на внешний/внутренний исходный код.
    */
@@ -179,7 +185,8 @@ export class ComponentPackageInformationPage extends BasePage {
     });
   }
 
-  /** Кликнуть на иконку меню.
+  /**
+   * Кликнуть на иконку меню.
    *
    * @param nth Порядковый номер иконки.
    */
@@ -204,7 +211,8 @@ export class ComponentPackageInformationPage extends BasePage {
     });
   }
 
-  /** Проверить текст в input'е для ввода url'а на внешний/внутренний исходный код.
+  /**
+   * Проверить текст в input'е для ввода url'а на внешний/внутренний исходный код.
    *
    * @param text Текст, который должен присутствовать в input'е для ввода url'а на внешний/внутренний исходный код.
    */

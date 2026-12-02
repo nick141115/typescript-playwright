@@ -1,4 +1,4 @@
-# Version: 1.100.9
+# Version: 1.100.10
 
 ## Добро пожаловать!
 
@@ -24,8 +24,8 @@
   - [Docker](docs/guides/docker.md)
   - [Установка Git](docs/guides/git.md)
   - [Allure](docs/guides/allure.md)
-  - [Форматтер](docs/guides/formatter.md)
-  - [Линтер](docs/guides/linter.md)
+  - [Prettier](docs/guides/prettier.md)
+  - [ESLint](docs/guides/eslint.md)
 - [FAQ (Часто задаваемые вопросы)](./docs/faq.md)
 
 ## Требуется автор

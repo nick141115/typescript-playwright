@@ -26,7 +26,8 @@ export class ProductAssemblyInformationPage extends BasePage {
     this.locatorLinkIcon = page.locator(this.LINK_ICON).first();
   }
 
-  /** Навести курсор на галочку.
+  /**
+   * Навести курсор на галочку.
    *
    * @param nth Порядковый номер элемента.
    * @param visible Элемент должен быть видимым или нет (если 'False', то элемент должен отсутствовать на странице).
@@ -52,7 +53,8 @@ export class ProductAssemblyInformationPage extends BasePage {
     });
   }
 
-  /** Проверить видимость первой иконки ссылок.
+  /**
+   * Проверить видимость первой иконки ссылок.
    *
    * @param visible Элемент должен быть видимым или нет (если 'False', то элемент должен отсутствовать на странице).
    */
@@ -86,7 +88,8 @@ export class ProductAssemblyInformationPage extends BasePage {
     });
   }
 
-  /** Проверить сортировку в паспорте сборки продукта.
+  /**
+   * Проверить сортировку в паспорте сборки продукта.
    *
    * @param listComponents Эталонный список компонентов.
    */
