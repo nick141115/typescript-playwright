@@ -4,6 +4,11 @@ import * as allure from "allure-js-commons";
 
 /** Описывает страницу о сборке по конфигурации (компонент). */
 export class ComponentAssemblyByConfigurationPage extends BasePage {
+  /**
+   * Инициализация объекта страницы.
+   *
+   * @param page Объект страницы playwright Page.
+   */
   constructor(page: Page) {
     super(page);
   }

@@ -25,6 +25,11 @@ export class ProductVersionInformationPage extends BasePage {
   private readonly CHECKBOX_NOT_SPECIFIED: string = `div:nth-child(3) .selectContainer__menu div:nth-child(1)
  ${BasePage.PATH}`;
 
+  /**
+   * Инициализация объекта страницы.
+   *
+   * @param page Объект страницы playwright Page.
+   */
   constructor(page: Page) {
     super(page);
   }

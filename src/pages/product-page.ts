@@ -16,6 +16,11 @@ ${BasePage.PATH}`;
   /** Класс, который сокращает текст троеточием */
   private readonly TEXT_WITH_ELLIPSES: string = ".valueContainer__value";
 
+  /**
+   * Инициализация объекта страницы.
+   *
+   * @param page Объект страницы playwright Page.
+   */
   constructor(page: Page) {
     super(page);
   }

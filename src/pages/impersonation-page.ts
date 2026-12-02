@@ -1,4 +1,4 @@
-import { expect, Locator } from "@playwright/test";
+import { expect, Locator, Page } from "@playwright/test";
 import { BasePage } from "./base-page";
 import { Roles } from "../constants/roles";
 import { Settings } from "../../settings";
@@ -13,6 +13,15 @@ export class ImpersonationPage extends BasePage {
   private readonly okButtonName: string = "ОК";
   /** Выпадающая строка с нужным сотрудником под имперсонацию. */
   private readonly searchResultsSelector: string = ".ui-menu-item-wrapper";
+
+  /**
+   * Инициализация объекта страницы.
+   *
+   * @param page Объект страницы playwright Page.
+   */
+  constructor(page: Page) {
+    super(page);
+  }
 
   /**
    * Имперсонироваться за другого пользователя.

@@ -16,17 +16,22 @@ export class ProductInformationPage extends BasePage {
   private readonly CHECKBOX_AGREEMENT: string = ".checkboxMark";
 
   // Локаторы, необходимые для работы класса ProductInformationPage.
-  public readonly locator_first_textarea: Locator;
+  public readonly locatorFirstTextarea: Locator;
 
+  /**
+   * Инициализация объекта страницы.
+   *
+   * @param page Объект страницы playwright Page.
+   */
   constructor(page: Page) {
     super(page);
-    this.locator_first_textarea = this.page.locator(this.TEXTAREA_JUSTIFICATION_COMMENT).first();
+    this.locatorFirstTextarea = this.page.locator(this.TEXTAREA_JUSTIFICATION_COMMENT).first();
   }
 
   /** Проверить видимость первой textarea 'Обоснование/Комментарий'. */
   async checkVisibilityTextareaJustificationComment(): Promise<void> {
     await allure.step(`Проверить видимость первой textarea 'Обоснование/Комментарий'.`, async () => {
-      await expect(this.locator_first_textarea, "Textarea 'Обоснование/Комментарий' не отображается").toBeVisible();
+      await expect(this.locatorFirstTextarea, "Textarea 'Обоснование/Комментарий' не отображается").toBeVisible();
     });
   }
 
@@ -38,8 +43,8 @@ export class ProductInformationPage extends BasePage {
   async fillInTextareaJustificationComment(text: string): Promise<void> {
     await allure.step(`Ввести в первую textarea 'Обоснование/Комментарий' текст '${text}'.`, async () => {
       await this.checkVisibilityTextareaJustificationComment();
-      await expect(this.locator_first_textarea, "Textarea 'Обоснование/Комментарий' недоступна").toBeEnabled();
-      await this.locator_first_textarea.fill(text);
+      await expect(this.locatorFirstTextarea, "Textarea 'Обоснование/Комментарий' недоступна").toBeEnabled();
+      await this.locatorFirstTextarea.fill(text);
     });
   }
 
@@ -51,7 +56,7 @@ export class ProductInformationPage extends BasePage {
   async checkTextInTextareaJustificationComment(text: string): Promise<void> {
     await allure.step(`Проверить в первой textarea 'Обоснование/Комментарий' текст '${text}'.`, async () => {
       await expect(
-        this.locator_first_textarea,
+        this.locatorFirstTextarea,
         `Textarea 'Обоснование/Комментарий' не содержит ожидаемый текст '${text}'`,
       ).toHaveText(text);
     });
@@ -71,12 +76,12 @@ export class ProductInformationPage extends BasePage {
   async checkAttributesInTextareaJustificationComment(): Promise<void> {
     await allure.step(`Проверить вертикальный скролл и отображение первых 3 строк в первой textarea.`, async () => {
       await expect(
-        this.locator_first_textarea,
+        this.locatorFirstTextarea,
         "Textarea 'Обоснование/Комментарий' не отображает ожидаемое количество строк (три строки)",
       ).toHaveAttribute("rows", "3");
 
       await expect(
-        this.locator_first_textarea.locator(".."),
+        this.locatorFirstTextarea.locator(".."),
         "Textarea 'Обоснование/Комментарий' не отображает ожидаемый вертикальный скролл (с классом 'scrollThin')",
       ).toHaveClass(/.*scrollThin/);
     });

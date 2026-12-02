@@ -26,6 +26,11 @@ export class ComponentInformationPage extends BasePage {
   /** Элемент в выпадающем списке типа компонента. */
   private readonly ELEMENT_IN_COMBO_BOX_COMPONENT_TYPE: string = ".option";
 
+  /**
+   * Инициализация объекта страницы.
+   *
+   * @param page Объект страницы playwright Page.
+   */
   constructor(page: Page) {
     super(page);
   }

@@ -18,6 +18,11 @@ export class LoginPage extends BasePage {
   private passwordInput: Locator;
   private signInButton: Locator;
 
+  /**
+   * Инициализация объекта страницы.
+   *
+   * @param page Объект страницы playwright Page.
+   */
   constructor(page: Page) {
     super(page);
 

@@ -31,6 +31,11 @@ export class ComponentPackageInformationPage extends BasePage {
   // Локаторы, необходимые для работы класса ComponentPackageInformationPage.
   private locatorInputUrl: Locator;
 
+  /**
+   * Инициализация объекта страницы.
+   *
+   * @param page Объект страницы playwright Page.
+   */
   constructor(page: Page) {
     super(page);
     this.locatorInputUrl = this.page.locator(ComponentPackageInformationPage.INPUT_URL);

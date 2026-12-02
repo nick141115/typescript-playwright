@@ -21,6 +21,11 @@ export class ProductAssemblyInformationPage extends BasePage {
   // Локаторы, необходимые для работы класса ProductAssemblyInformationPage.
   public readonly locatorLinkIcon: Locator;
 
+  /**
+   * Инициализация объекта страницы.
+   *
+   * @param page Объект страницы playwright Page.
+   */
   constructor(page: Page) {
     super(page);
     this.locatorLinkIcon = page.locator(this.LINK_ICON).first();
