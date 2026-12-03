@@ -6,6 +6,8 @@ import * as allure from "allure-js-commons";
 export class TestVerifiedVersionAttribute extends BaseTest {
   /** Атрибут 'Верифицированная версия', отображение в паспорте компонента/версии компонента/пакете компонента. */
   public async testVerifiedVersionAttributeDisplay(): Promise<void> {
+    await allure.description(`Атрибут 'Верифицированная версия', отображение в паспорте компонента/версии 
+компонента/пакете компонента.`);
     await allure.suite(`Атрибут 'Верифицированная версия'.`);
     await allure.allureId("1567178");
     await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1567178", "TestCase 1567178");

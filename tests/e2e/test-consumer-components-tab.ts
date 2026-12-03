@@ -12,16 +12,17 @@ export class TestConsumerComponentsTab extends BaseTest {
 
   /** Вкладка 'Компоненты-потребители', сброс значений фильтров, обновление страницы. */
   public async testConsumerComponentsTabResettingFilterValuesRefreshPage(): Promise<void> {
-    await allure.description(`Баг: Текст 'Всего [любое число] компонент(а/ов)' не отображается на странице.`);
+    await allure.description(`Баг: Текст 'Всего [любое число] компонент(а/ов)' не отображается на странице. 
+Вкладка 'Компоненты-потребители', сброс значений фильтров, обновление страницы.`);
     await allure.suite(`Вкладка 'Компоненты-потребители'.`);
-    await allure.allureId("1567178");
-    await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1567178", "TestCase 1567178");
+    await allure.allureId("1522372");
+    await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1522372", "TestCase 1522372");
     await allure.link(
-      "https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1568356",
-      "TASK 1568356",
+      "https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1553709",
+      "TASK 1553709",
       "link",
     );
-    await allure.severity("critical");
+    await allure.severity("normal");
 
     await allure.step(`1. Предусловие: Пользователь с правами редактирования и чтения паспортов продуктов и 
 компонентов авторизован в сервисе. Открыт реестр компонентов, выбран компонент, открыт паспорт компонента на вкладке 
@@ -46,7 +47,6 @@ export class TestConsumerComponentsTab extends BaseTest {
       await this.refreshServicePage(this.componentInformationPage);
     });
 
-    //
     await allure.step(`5. Повторить шаги тест-кейса для паспорта версии компонента, вкладка 
 'Компоненты-потребители'.`, async () => {
       await this.componentInformationPage.clickOnLink(UITextElements.VERSIONS_TAB);
@@ -98,12 +98,14 @@ export class TestConsumerComponentsTab extends BaseTest {
 
   /** Паспорт компонента, вкладка 'Компоненты-потребители', фильтр 'Зона техрадара', отображение. */
   public async testComponentPassportConsumerComponentsTabTechnicalRadarZoneFilterDisplay(): Promise<void> {
+    await allure.description(`Паспорт компонента, вкладка 'Компоненты-потребители', фильтр 'Зона техрадара', 
+отображение.`);
     await allure.suite(`Вкладка 'Компоненты-потребители'.`);
-    await allure.allureId("1565398");
-    await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1565398", "TestCase 1565398");
+    await allure.allureId("1522370");
+    await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1522370", "TestCase 1522370");
     await allure.link(
-      "https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1590620",
-      "TASK 1590620",
+      "https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1553730",
+      "TASK 1553730",
       "link",
     );
     await allure.severity("normal");

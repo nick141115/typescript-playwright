@@ -10,7 +10,8 @@ import * as allure from "allure-js-commons";
 export class TestProductObjects extends BaseTest {
   /** Объекты продукта, сортировка. */
   async testProductObjectsSorting(): Promise<void> {
-    await allure.suite(`Объекты продукта, сортировка.`);
+    await allure.description(`Объекты продукта, сортировка.`);
+    await allure.suite(`Объекты продукта.`);
     await allure.allureId("1565398");
     await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1565398", "TestCase 1565398");
     await allure.link(
