@@ -49,183 +49,239 @@ export class TestChangeTeamResponsibleForComponent extends BaseTest {
 
   /** Удалить ответственного за реализацию. */
   public async testRemovePersonResponsibleForImplementation(): Promise<void> {
-    await allure.description(`Баг: при выборе значения в combobox'е иногда значение не сохраняется.`);
+    await allure.description(`Баг: при выборе значения в combobox'е иногда значение не сохраняется. Удалить 
+ответственного за реализацию.`);
+    await allure.suite(`Изменить команду, ответственную за компонент.`);
+    await allure.allureId("1521324");
+    await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1521324", "TestCase 1521324");
+    await allure.link(
+      "https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1564961",
+      "TASK 1564961",
+      "link",
+    );
+    await allure.severity("critical");
 
-    // 1. Предусловие: Пользователь с правами редактирования паспортов компонентов авторизован в сервисе,
-    // открыта страница 'Компоненты'. Есть компоненты для которых указаны: 'Ответственный за реализацию',
-    // 'Владелец', 'Технический эксперт'
-    await this.componentPage.clickOnLink(UITextElements.ALL_COMPONENTS_TAB);
+    await allure.step(`1. Предусловие: Пользователь с правами редактирования паспортов компонентов авторизован в 
+сервисе, открыта страница 'Компоненты'. Есть компоненты для которых указаны: 'Ответственный за реализацию', 
+'Владелец', 'Технический эксперт'.`, async () => {
+      await this.componentPage.clickOnLink(UITextElements.ALL_COMPONENTS_TAB);
+    });
 
-    // 2. В списке выбрать компонент → очистить поля: 'Ответственный за реализацию', 'Владелец',
-    // 'Технический эксперт'
-    await this.componentPage.fillInSearchInput(Components.ACPI);
-    await this.componentPage.clickOnLink(Components.ACPI);
+    await allure.step(`2. В списке выбрать компонент → очистить поля: 'Ответственный за реализацию', 'Владелец', 
+'Технический эксперт'`, async () => {
+      await this.componentPage.fillInSearchInput(Components.ACPI);
+      await this.componentPage.clickOnLink(Components.ACPI);
 
-    await this.componentInformationPage.clickOnAllCrossIcons();
+      await this.componentInformationPage.clickOnAllCrossIcons();
+    });
 
-    // 3. Войти в сервис под пользователем с правами на чтение, в списке выбрать компонент из ш. 2
-    await this.impersonateAsUserWithReadOrWritePermissions(false);
+    await allure.step(`3. Войти в сервис под пользователем с правами на чтение, в списке выбрать компонент 
+из ш. 2`, async () => {
+      await this.impersonateAsUserWithReadOrWritePermissions(false);
 
-    await this.componentPage.clickOnTitle();
-    await this.componentPage.clickOnLink(UITextElements.ALL_COMPONENTS_TAB);
-    await this.componentPage.fillInSearchInput(Components.ACPI);
-    await this.componentPage.clickOnLink(Components.ACPI);
+      await this.componentPage.clickOnTitle();
+      await this.componentPage.clickOnLink(UITextElements.ALL_COMPONENTS_TAB);
+      await this.componentPage.fillInSearchInput(Components.ACPI);
+      await this.componentPage.clickOnLink(Components.ACPI);
 
-    await this.componentInformationPage.checkResponsibleForImplementationOfComponent(UITextElements.DASH);
-    await this.componentInformationPage.checkComponentOwner(UITextElements.DASH);
-    await this.componentInformationPage.checkTechnicalExpertOfComponent(UITextElements.DASH);
+      await this.componentInformationPage.checkResponsibleForImplementationOfComponent(UITextElements.DASH);
+      await this.componentInformationPage.checkComponentOwner(UITextElements.DASH);
+      await this.componentInformationPage.checkTechnicalExpertOfComponent(UITextElements.DASH);
+    });
 
-    // Возвращение команды, ответственной за компонент, к первоначальной после автотеста.
-    await this.cleanupSetTeamResponsibleForComponent(Components.ACPI, Usernames.USER_WITH_READ_PERMISSIONS);
+    await allure.step(`Возвращение команды, ответственной за компонент, к первоначальной после 
+автотеста.`, async () => {
+      await this.cleanupSetTeamResponsibleForComponent(Components.ACPI, Usernames.USER_WITH_READ_PERMISSIONS);
+    });
   }
 
   /** Добавить ответственного за реализацию. */
   public async testAddPersonResponsibleForImplementation(): Promise<void> {
-    await allure.description(`Баг: Текст 'Пожалуйста, введите минимум 3 символа' не отображается на странице.`);
-
-    // 1. Предусловие: Пользователь с правами редактирования паспортов компонентов авторизован в сервисе,
-    // открыта страница 'Компоненты'
-    await this.componentPage.clickOnLink(UITextElements.ALL_COMPONENTS_TAB);
-
-    // 2. В списке выбрать компонент, для которого не указаны сотрудники команды, ответственной за компонент
-    await this.componentPage.clickOnLink(Components.ACCORDSDK);
-
-    await this.componentInformationPage.checkComponentOwnerComboBox(UITextElements.ABSENT);
-    await this.componentInformationPage.checkResponsibleForImplementationOfComponentComboBox(UITextElements.ABSENT);
-    await this.componentInformationPage.checkTechnicalExpertComboBox(UITextElements.ABSENT);
-
-    // 3. В поле 'Ответственный за реализацию' ввести НЕвалидное значение (ФИО сотрудника не из ЦРПП, цифры,
-    // спец. символы и т.п.)
-    await this.componentInformationPage.clickOnResponsibleForImplementationOfComponentComboBox();
-    await this.componentInformationPage.fillInResponsibleForImplementationOfComponentComboBox(
-      TestInputs.SPECIAL_CHARACTERS,
-      false,
+    await allure.description(`Баг: Текст 'Пожалуйста, введите минимум 3 символа' не отображается на странице. Добавить 
+ответственного за реализацию.`);
+    await allure.suite(`Изменить команду, ответственную за компонент.`);
+    await allure.allureId("1521322");
+    await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1521322", "TestCase 1521322");
+    await allure.link(
+      "https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1565847",
+      "TASK 1565847",
+      "link",
     );
-    await this.componentInformationPage.checkText({ pageText: UITextElements.NOTHING_FOUND });
-    await this.componentInformationPage.clickOnResponsibleForImplementationOfComponentComboBox();
+    await allure.severity("critical");
 
-    // 4. Очистить поле 'Ответственный за реализацию'
-    await this.componentInformationPage.refreshPage();
-    await this.componentInformationPage.checkResponsibleForImplementationOfComponentComboBox(UITextElements.ABSENT);
-    await this.componentInformationPage.clickOnResponsibleForImplementationOfComponentComboBox();
-    await this.componentInformationPage.checkText({ pageText: "Пожалуйста, введите минимум 3 символа" });
+    await allure.step(`1. Предусловие: Пользователь с правами редактирования паспортов компонентов авторизован в 
+сервисе, открыта страница 'Компоненты'.`, async () => {
+      await this.componentPage.clickOnLink(UITextElements.ALL_COMPONENTS_TAB);
+    });
 
-    // 5. В поле 'Ответственный за реализацию' ввести валидное значение (ФИО любого сотрудника ЦРПП)
-    // 6. Выбрать любого сотрудника из списка
-    await this.componentInformationPage.fillInResponsibleForImplementationOfComponentComboBox(
-      Usernames.USER_WITH_READ_PERMISSIONS,
-    );
-    await this.componentInformationPage.checkResponsibleForImplementationOfComponentComboBox(
-      Usernames.USER_WITH_READ_PERMISSIONS,
-    );
-    await this.componentInformationPage.checkComponentOwnerComboBox(UITextElements.ABSENT);
-    await this.componentInformationPage.checkTechnicalExpertComboBox(UITextElements.ABSENT);
+    await allure.step(`2. В списке выбрать компонент, для которого не указаны сотрудники команды, ответственной за 
+компонент.`, async () => {
+      await this.componentPage.clickOnLink(Components.ACCORDSDK);
 
-    // 7. В списке выбрать любой другой компонент и вернуться к компоненту из ш. 2
-    await this.componentInformationPage.clickOnTitle();
+      await this.componentInformationPage.checkComponentOwnerComboBox(UITextElements.ABSENT);
+      await this.componentInformationPage.checkResponsibleForImplementationOfComponentComboBox(UITextElements.ABSENT);
+      await this.componentInformationPage.checkTechnicalExpertComboBox(UITextElements.ABSENT);
+    });
 
-    await this.componentPage.clickOnLink(UITextElements.ALL_COMPONENTS_TAB);
-    await this.componentPage.clickOnLink(Components.ACETAO);
+    await allure.step(`3. В поле 'Ответственный за реализацию' ввести НЕвалидное значение (ФИО сотрудника не из ЦРПП, 
+цифры, спец. символы и т.п.).`, async () => {
+      await this.componentInformationPage.clickOnResponsibleForImplementationOfComponentComboBox();
+      await this.componentInformationPage.fillInResponsibleForImplementationOfComponentComboBox(
+        TestInputs.SPECIAL_CHARACTERS,
+        false,
+      );
+      await this.componentInformationPage.checkText({ pageText: UITextElements.NOTHING_FOUND });
+      await this.componentInformationPage.clickOnResponsibleForImplementationOfComponentComboBox();
+    });
 
-    await this.componentInformationPage.clickOnTitle();
+    await allure.step(`4. Очистить поле 'Ответственный за реализацию'.`, async () => {
+      await this.componentInformationPage.refreshPage();
+      await this.componentInformationPage.checkResponsibleForImplementationOfComponentComboBox(UITextElements.ABSENT);
+      await this.componentInformationPage.clickOnResponsibleForImplementationOfComponentComboBox();
+      await this.componentInformationPage.checkText({ pageText: "Пожалуйста, введите минимум 3 символа" });
+    });
 
-    await this.componentPage.clickOnLink(UITextElements.ALL_COMPONENTS_TAB);
-    await this.componentPage.clickOnLink(Components.ACCORDSDK);
+    await allure.step(`5 и 6. В поле 'Ответственный за реализацию' ввести валидное значение (ФИО любого сотрудника 
+ЦРПП); Выбрать любого сотрудника из списка.`, async () => {
+      await this.componentInformationPage.fillInResponsibleForImplementationOfComponentComboBox(
+        Usernames.USER_WITH_READ_PERMISSIONS,
+      );
+      await this.componentInformationPage.checkResponsibleForImplementationOfComponentComboBox(
+        Usernames.USER_WITH_READ_PERMISSIONS,
+      );
+      await this.componentInformationPage.checkComponentOwnerComboBox(UITextElements.ABSENT);
+      await this.componentInformationPage.checkTechnicalExpertComboBox(UITextElements.ABSENT);
+    });
 
-    await this.componentInformationPage.checkResponsibleForImplementationOfComponentComboBox(
-      Usernames.USER_WITH_READ_PERMISSIONS,
-    );
-    await this.componentInformationPage.checkComponentOwnerComboBox(UITextElements.ABSENT);
-    await this.componentInformationPage.checkTechnicalExpertComboBox(UITextElements.ABSENT);
+    await allure.step(`7. В списке выбрать любой другой компонент и вернуться к компоненту из ш. 2.`, async () => {
+      await this.componentInformationPage.clickOnTitle();
 
-    // 8. Войти в сервис под пользователем, которому доступно только чтение, в списке выбрать компонент из ш. 2
-    await this.impersonateAsUserWithReadOrWritePermissions(false);
+      await this.componentPage.clickOnLink(UITextElements.ALL_COMPONENTS_TAB);
+      await this.componentPage.clickOnLink(Components.ACETAO);
 
-    await this.componentPage.clickOnTitle();
-    await this.componentPage.clickOnLink(UITextElements.ALL_COMPONENTS_TAB);
-    await this.componentPage.clickOnLink(Components.ACCORDSDK);
+      await this.componentInformationPage.clickOnTitle();
 
-    await this.componentInformationPage.checkResponsibleForImplementationOfComponent(
-      `${Usernames.USER_WITH_READ_PERMISSIONS} Программист`,
-    );
-    await this.componentInformationPage.checkComponentOwner(UITextElements.DASH);
-    await this.componentInformationPage.checkTechnicalExpertOfComponent(UITextElements.DASH);
+      await this.componentPage.clickOnLink(UITextElements.ALL_COMPONENTS_TAB);
+      await this.componentPage.clickOnLink(Components.ACCORDSDK);
 
-    // Удаление ответственного за реализацию (компонент accordsdk).
-    await this.cleanupRemoveImplementationManager();
+      await this.componentInformationPage.checkResponsibleForImplementationOfComponentComboBox(
+        Usernames.USER_WITH_READ_PERMISSIONS,
+      );
+      await this.componentInformationPage.checkComponentOwnerComboBox(UITextElements.ABSENT);
+      await this.componentInformationPage.checkTechnicalExpertComboBox(UITextElements.ABSENT);
+    });
+
+    await allure.step(`8. Войти в сервис под пользователем, которому доступно только чтение, в списке выбрать 
+компонент из ш. 2.`, async () => {
+      await this.impersonateAsUserWithReadOrWritePermissions(false);
+
+      await this.componentPage.clickOnTitle();
+      await this.componentPage.clickOnLink(UITextElements.ALL_COMPONENTS_TAB);
+      await this.componentPage.clickOnLink(Components.ACCORDSDK);
+
+      await this.componentInformationPage.checkResponsibleForImplementationOfComponent(
+        `${Usernames.USER_WITH_READ_PERMISSIONS} Программист`,
+      );
+      await this.componentInformationPage.checkComponentOwner(UITextElements.DASH);
+      await this.componentInformationPage.checkTechnicalExpertOfComponent(UITextElements.DASH);
+    });
+
+    await allure.step(`Удаление ответственного за реализацию (компонент accordsdk).`, async () => {
+      await this.cleanupRemoveImplementationManager();
+    });
   }
 
   /** Изменить команду, ответственную за компонент. */
   public async testChangeTeamResponsibleForComponent(): Promise<void> {
-    await allure.description(`Баг: при выборе значения в combobox'е иногда значение не сохраняется`);
-
-    // 1. Предусловие: Пользователь с правами редактирования паспортов компонентов авторизован в сервисе,
-    // открыта страница 'Компоненты'
-    await this.componentPage.clickOnLink(UITextElements.ALL_COMPONENTS_TAB);
-
-    // 2. В списке выбрать компонент для которого указан 'Ответственный за реализацию'
-    await this.componentPage.fillInSearchInput(Components.ACPI);
-    await this.componentPage.clickOnLink(Components.ACPI);
-
-    await this.componentInformationPage.checkResponsibleForImplementationOfComponentComboBox(
-      Usernames.USER_WITH_READ_PERMISSIONS,
+    await allure.description(`Баг: при выборе значения в combobox'е иногда значение не сохраняется. Изменить команду, 
+ответственную за компонент.`);
+    await allure.suite(`Изменить команду, ответственную за компонент.`);
+    await allure.allureId("1521323");
+    await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1521323", "TestCase 1521323");
+    await allure.link(
+      "https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1565853",
+      "TASK 1565853",
+      "link",
     );
+    await allure.severity("critical");
 
-    // 3. Очистить поле 'Ответственный за реализацию' → ввести ФИО другого сотрудника
-    // 4. Повторить ш. 2 и 3 для изменения 'Владельца' и 'Технического эксперта'
-    await this.componentInformationPage.clickOnAllCrossIcons();
-    await this.componentInformationPage.clickOnResponsibleForImplementationOfComponentComboBox();
-    await this.componentInformationPage.fillInResponsibleForImplementationOfComponentComboBox(
-      Usernames.USER_WITH_WRITE_PERMISSIONS,
-    );
-    await this.componentInformationPage.clickOnComponentOwnerComboBox();
-    await this.componentInformationPage.fillInComponentOwnerComboBox(Usernames.USER_WITH_WRITE_PERMISSIONS);
-    await this.componentInformationPage.clickOnTechnicalExpertComboBox();
-    await this.componentInformationPage.fillInTechnicalExpertComboBox(Usernames.USER_WITH_WRITE_PERMISSIONS);
-    await this.componentInformationPage.refreshPage();
-    await this.componentInformationPage.checkResponsibleForImplementationOfComponentComboBox(
-      Usernames.USER_WITH_WRITE_PERMISSIONS,
-    );
-    await this.componentInformationPage.checkComponentOwnerComboBox(Usernames.USER_WITH_WRITE_PERMISSIONS);
-    await this.componentInformationPage.checkTechnicalExpertComboBox(Usernames.USER_WITH_WRITE_PERMISSIONS);
+    const seniorTestEngineer: string = "Старший инженер-тестировщик"
 
-    // 5. В списке выбрать любой другой компонент и вернуться к компоненту из ш. 2
-    await this.componentInformationPage.clickOnTitle();
+    await allure.step(`1. Предусловие: Пользователь с правами редактирования паспортов компонентов авторизован в 
+сервисе, открыта страница 'Компоненты'.`, async () => {
+      await this.componentPage.clickOnLink(UITextElements.ALL_COMPONENTS_TAB);
+    });
 
-    await this.componentPage.clickOnLink(UITextElements.ALL_COMPONENTS_TAB);
-    await this.componentPage.clickOnLink(Components.ACETAO);
+    await allure.step(`2. В списке выбрать компонент для которого указан 'Ответственный за реализацию'.`, async () => {
+      await this.componentPage.fillInSearchInput(Components.ACPI);
+      await this.componentPage.clickOnLink(Components.ACPI);
 
-    await this.componentInformationPage.clickOnTitle();
+      await this.componentInformationPage.checkResponsibleForImplementationOfComponentComboBox(
+        Usernames.USER_WITH_READ_PERMISSIONS,
+      );
+    });
 
-    await this.componentPage.clickOnLink(UITextElements.ALL_COMPONENTS_TAB);
-    await this.componentPage.fillInSearchInput(Components.ACPI);
-    await this.componentPage.clickOnLink(Components.ACPI);
+    await allure.step(`3 и 4. Очистить поле 'Ответственный за реализацию' → ввести ФИО другого сотрудника; 
+Повторить ш. 2 и 3 для изменения 'Владельца' и 'Технического эксперта'.`, async () => {
+      await this.componentInformationPage.clickOnAllCrossIcons();
+      await this.componentInformationPage.clickOnResponsibleForImplementationOfComponentComboBox();
+      await this.componentInformationPage.fillInResponsibleForImplementationOfComponentComboBox(
+        Usernames.USER_WITH_WRITE_PERMISSIONS,
+      );
+      await this.componentInformationPage.clickOnComponentOwnerComboBox();
+      await this.componentInformationPage.fillInComponentOwnerComboBox(Usernames.USER_WITH_WRITE_PERMISSIONS);
+      await this.componentInformationPage.clickOnTechnicalExpertComboBox();
+      await this.componentInformationPage.fillInTechnicalExpertComboBox(Usernames.USER_WITH_WRITE_PERMISSIONS);
+      await this.componentInformationPage.refreshPage();
+      await this.componentInformationPage.checkResponsibleForImplementationOfComponentComboBox(
+        Usernames.USER_WITH_WRITE_PERMISSIONS,
+      );
+      await this.componentInformationPage.checkComponentOwnerComboBox(Usernames.USER_WITH_WRITE_PERMISSIONS);
+      await this.componentInformationPage.checkTechnicalExpertComboBox(Usernames.USER_WITH_WRITE_PERMISSIONS);
+    });
 
-    await this.componentInformationPage.checkResponsibleForImplementationOfComponentComboBox(
-      Usernames.USER_WITH_WRITE_PERMISSIONS,
-    );
-    await this.componentInformationPage.checkComponentOwnerComboBox(Usernames.USER_WITH_WRITE_PERMISSIONS);
-    await this.componentInformationPage.checkTechnicalExpertComboBox(Usernames.USER_WITH_WRITE_PERMISSIONS);
+    await allure.step(`5. В списке выбрать любой другой компонент и вернуться к компоненту из ш. 2.`, async () => {
+      await this.componentInformationPage.clickOnTitle();
 
-    // 6. Войти в сервис под пользователем с правами на чтение, в списке выбрать компонент из ш. 2
-    await this.impersonateAsUserWithReadOrWritePermissions(false);
+      await this.componentPage.clickOnLink(UITextElements.ALL_COMPONENTS_TAB);
+      await this.componentPage.clickOnLink(Components.ACETAO);
 
-    await this.componentPage.clickOnTitle();
-    await this.componentPage.clickOnLink(UITextElements.ALL_COMPONENTS_TAB);
-    await this.componentPage.fillInSearchInput(Components.ACPI);
-    await this.componentPage.clickOnLink(Components.ACPI);
+      await this.componentInformationPage.clickOnTitle();
 
-    await this.componentInformationPage.checkResponsibleForImplementationOfComponent(
-      `${Usernames.USER_WITH_WRITE_PERMISSIONS} Старший инженер-тестировщик`,
-    );
-    await this.componentInformationPage.checkComponentOwner(
-      `${Usernames.USER_WITH_WRITE_PERMISSIONS} Старший инженер-тестировщик`,
-    );
-    await this.componentInformationPage.checkTechnicalExpertOfComponent(
-      `${Usernames.USER_WITH_WRITE_PERMISSIONS} Старший инженер-тестировщик`,
-    );
+      await this.componentPage.clickOnLink(UITextElements.ALL_COMPONENTS_TAB);
+      await this.componentPage.fillInSearchInput(Components.ACPI);
+      await this.componentPage.clickOnLink(Components.ACPI);
 
-    // Возвращение команды, ответственной за компонент, к первоначальной после автотеста.
-    await this.cleanupSetTeamResponsibleForComponent(Components.ACPI, Usernames.USER_WITH_READ_PERMISSIONS);
+      await this.componentInformationPage.checkResponsibleForImplementationOfComponentComboBox(
+        Usernames.USER_WITH_WRITE_PERMISSIONS,
+      );
+      await this.componentInformationPage.checkComponentOwnerComboBox(Usernames.USER_WITH_WRITE_PERMISSIONS);
+      await this.componentInformationPage.checkTechnicalExpertComboBox(Usernames.USER_WITH_WRITE_PERMISSIONS);
+    });
+
+    await allure.step(`6. Войти в сервис под пользователем с правами на чтение, в списке выбрать компонент 
+из ш. 2.`, async () => {
+      await this.impersonateAsUserWithReadOrWritePermissions(false);
+
+      await this.componentPage.clickOnTitle();
+      await this.componentPage.clickOnLink(UITextElements.ALL_COMPONENTS_TAB);
+      await this.componentPage.fillInSearchInput(Components.ACPI);
+      await this.componentPage.clickOnLink(Components.ACPI);
+
+      await this.componentInformationPage.checkResponsibleForImplementationOfComponent(
+        `${Usernames.USER_WITH_WRITE_PERMISSIONS} ${seniorTestEngineer}`,
+      );
+      await this.componentInformationPage.checkComponentOwner(
+        `${Usernames.USER_WITH_WRITE_PERMISSIONS} ${seniorTestEngineer}`,
+      );
+      await this.componentInformationPage.checkTechnicalExpertOfComponent(
+        `${Usernames.USER_WITH_WRITE_PERMISSIONS} ${seniorTestEngineer}`,
+      );
+    });
+
+    await allure.step(`Возвращение команды, ответственной за компонент, к первоначальной после 
+автотеста.`, async () => {
+      await this.cleanupSetTeamResponsibleForComponent(Components.ACPI, Usernames.USER_WITH_READ_PERMISSIONS);
+    });
   }
 }
