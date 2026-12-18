@@ -14,7 +14,7 @@ export class TestComponentVersion extends BaseTest {
   /** Версия компонента, посмотреть сведения. */
   async testComponentVersionViewInformation(): Promise<void> {
     await allure.description(`Версия компонента, посмотреть сведения.`);
-    await allure.suite(`Версия компонента.`);
+    await allure.suite(`Версия компонента, посмотреть сведения.`);
     await allure.allureId("1513327");
     await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1513327", "TestCase 1513327");
     await allure.link(
@@ -65,9 +65,8 @@ export class TestComponentVersion extends BaseTest {
 
   /** Версия компонента, редактирование статуса. */
   async testComponentVersionEditingStatus(): Promise<void> {
-    await allure.description(`Баг: при выборе значения в combobox'е иногда значение не сохраняется. Версия 
-компонента, редактирование статуса.`);
-    await allure.suite(`Версия компонента.`);
+    await allure.description(`Версия компонента, редактирование статуса.`);
+    await allure.suite(`Версия компонента, редактирование статуса.`);
     await allure.allureId("1521334");
     await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1521334", "TestCase 1521334");
     await allure.link(
@@ -128,7 +127,7 @@ export class TestComponentVersion extends BaseTest {
   /** Паспорт версии компонента, посмотреть сведения. */
   async testComponentVersionViewDetails(): Promise<void> {
     await allure.description(`Паспорт версии компонента, посмотреть сведения.`);
-    await allure.suite(`Версия компонента.`);
+    await allure.suite(`Паспорт версии компонента, посмотреть сведения.`);
     await allure.allureId("1565459");
     await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1565459", "TestCase 1565459");
     await allure.link(

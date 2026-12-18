@@ -6,7 +6,6 @@ import { RadarAreaValues } from "../../src/constants/radar-area-values";
 import { Lists } from "../../src/constants/lists";
 import { Products } from "../../src/constants/products";
 import { Versions } from "../../src/constants/versions";
-import * as allure from "allure-js-commons";
 
 /** Паспорт версии продукта. */
 export class TestProductVersionPassport extends BaseTest {
@@ -221,8 +220,6 @@ export class TestProductVersionPassport extends BaseTest {
 
   /** Паспорт версии продукта, вкладка "Компонентный состав", фильтр "Зона техрадара". */
   public async testProductVersionPassportComponentCompositionTabFilterTechnicalRadarArea(): Promise<void> {
-    await allure.description(`Баг: Текст 'Всего [любое число] компонент(а/ов)' не отображается на странице.`);
-
     // 1. Предусловие: Пользователь с правами редактирования и чтения паспортов продуктов и компонентов авторизован
     // в сервисе. Открыт реестр продуктов, выбран продукт, выбрана версия продукта, открыт паспорт версии продукта
     // на вкладке "Компонентный состав"
@@ -307,8 +304,6 @@ export class TestProductVersionPassport extends BaseTest {
 
   /** Паспорт версии продукта, вкладка "Компонентный состав", фильтр "Поверхность атаки". */
   public async testProductVersionPassportComponentCompositionTabFilterAttackSurface(): Promise<void> {
-    await allure.description(`Баг: Текст 'Всего [любое число] компонент(а/ов)' не отображается на странице.`);
-
     // 1. Предусловие: Пользователь с правами редактирования и чтения паспортов продуктов и компонентов авторизован
     // в сервисе. Открыт реестр продуктов, выбран продукт, выбрана версия продукта, открыт паспорт версии продукта
     // на вкладке "Компонентный состав"
@@ -430,8 +425,6 @@ export class TestProductVersionPassport extends BaseTest {
 
   /** Паспорт версии продукта, вкладка "Компонентный состав", фильтр "Функция безопасности". */
   public async testProductVersionPassportComponentCompositionTabFilterSecurityFunction(): Promise<void> {
-    await allure.description(`Баг: Текст 'Всего [любое число] компонент(а/ов)' не отображается на странице.`);
-
     // 1. Предусловие: Пользователь с правами редактирования и чтения паспортов продуктов и компонентов авторизован
     // в сервисе. Открыт реестр продуктов, выбран продукт, выбрана версия продукта, открыт паспорт версии продукта
     // на вкладке "Компонентный состав"

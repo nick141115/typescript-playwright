@@ -12,9 +12,8 @@ export class TestConsumerComponentsTab extends BaseTest {
 
   /** Вкладка 'Компоненты-потребители', сброс значений фильтров, обновление страницы. */
   public async testConsumerComponentsTabResettingFilterValuesRefreshPage(): Promise<void> {
-    await allure.description(`Баг: Текст 'Всего [любое число] компонент(а/ов)' не отображается на странице. 
-Вкладка 'Компоненты-потребители', сброс значений фильтров, обновление страницы.`);
-    await allure.suite(`Вкладка 'Компоненты-потребители'.`);
+    await allure.description(`Вкладка 'Компоненты-потребители', сброс значений фильтров, обновление страницы.`);
+    await allure.suite(`Вкладка 'Компоненты-потребители', сброс значений фильтров, обновление страницы.`);
     await allure.allureId("1522372");
     await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1522372", "TestCase 1522372");
     await allure.link(
@@ -100,7 +99,8 @@ export class TestConsumerComponentsTab extends BaseTest {
   public async testComponentPassportConsumerComponentsTabTechnicalRadarZoneFilterDisplay(): Promise<void> {
     await allure.description(`Паспорт компонента, вкладка 'Компоненты-потребители', фильтр 'Зона техрадара', 
 отображение.`);
-    await allure.suite(`Вкладка 'Компоненты-потребители'.`);
+    await allure.suite(`Паспорт компонента, вкладка 'Компоненты-потребители', фильтр 'Зона техрадара', 
+отображение.`);
     await allure.allureId("1522370");
     await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1522370", "TestCase 1522370");
     await allure.link(

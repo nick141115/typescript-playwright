@@ -49,9 +49,8 @@ export class TestChangeTeamResponsibleForComponent extends BaseTest {
 
   /** Удалить ответственного за реализацию. */
   public async testRemovePersonResponsibleForImplementation(): Promise<void> {
-    await allure.description(`Баг: при выборе значения в combobox'е иногда значение не сохраняется. Удалить 
-ответственного за реализацию.`);
-    await allure.suite(`Изменить команду, ответственную за компонент.`);
+    await allure.description(`Удалить ответственного за реализацию.`);
+    await allure.suite(`Удалить ответственного за реализацию.`);
     await allure.allureId("1521324");
     await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1521324", "TestCase 1521324");
     await allure.link(
@@ -97,9 +96,8 @@ export class TestChangeTeamResponsibleForComponent extends BaseTest {
 
   /** Добавить ответственного за реализацию. */
   public async testAddPersonResponsibleForImplementation(): Promise<void> {
-    await allure.description(`Баг: Текст 'Пожалуйста, введите минимум 3 символа' не отображается на странице. Добавить 
-ответственного за реализацию.`);
-    await allure.suite(`Изменить команду, ответственную за компонент.`);
+    await allure.description(`Добавить ответственного за реализацию.`);
+    await allure.suite(`Добавить ответственного за реализацию.`);
     await allure.allureId("1521322");
     await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1521322", "TestCase 1521322");
     await allure.link(
@@ -193,8 +191,7 @@ export class TestChangeTeamResponsibleForComponent extends BaseTest {
 
   /** Изменить команду, ответственную за компонент. */
   public async testChangeTeamResponsibleForComponent(): Promise<void> {
-    await allure.description(`Баг: при выборе значения в combobox'е иногда значение не сохраняется. Изменить команду, 
-ответственную за компонент.`);
+    await allure.description(`Изменить команду, ответственную за компонент.`);
     await allure.suite(`Изменить команду, ответственную за компонент.`);
     await allure.allureId("1521323");
     await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1521323", "TestCase 1521323");

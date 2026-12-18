@@ -5,7 +5,6 @@ import { Versions } from "../../src/constants/versions";
 import { Packages } from "../../src/constants/packages";
 import { RegularExpressions } from "../../src/constants/regular-expressions";
 import { TestInputs } from "../../src/constants/test-inputs";
-import * as allure from "allure-js-commons";
 
 /** Пакет компонента. */
 export class TestComponentPackage extends BaseTest {
@@ -189,8 +188,6 @@ export class TestComponentPackage extends BaseTest {
 
   /** Паспорт пакета компонента, отображение ЯП, есть ссылка на исходный код. */
   public async testComponentPackageThereIsLinkToSourceCode(): Promise<void> {
-    await allure.description(`Баг: при добавлении ЯП иногда удаляются все ЯП из списка вместо добавления.`);
-
     // 1. Предусловие: Пользователь с правами на редактирование паспортов компонентов авторизован в сервисе. Открыт
     // паспорт пакета компонента, есть ссылка на исходный код
     await this.setup();
@@ -208,8 +205,6 @@ export class TestComponentPackage extends BaseTest {
 
   /** Паспорт пакета компонента, добавить ЯП. */
   public async testComponentPackageAddProgrammingLanguage(): Promise<void> {
-    await allure.description(`Баг: при добавлении ЯП иногда удаляются все ЯП из списка вместо добавления.`);
-
     // 1. Предусловие: Пользователь с правами на редактирование паспортов компонентов авторизован в сервисе. Открыт
     // паспорт пакета компонента, есть ссылка на исходный код
     await this.setup();

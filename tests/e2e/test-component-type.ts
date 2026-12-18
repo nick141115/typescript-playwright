@@ -28,9 +28,8 @@ export class TestComponentType extends BaseTest {
 
   /** Установить тип компонента. */
   async testSetComponentType(): Promise<void> {
-    await allure.description(`Баг: при выборе значения в combobox'е иногда значение не сохраняется. Установить тип 
-компонента.`);
-    await allure.suite(`Тип компонента.`);
+    await allure.description(`Установить тип компонента.`);
+    await allure.suite(`Установить тип компонента.`);
     await allure.allureId("1521319");
     await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1521319", "TestCase 1521319");
     await allure.link(
@@ -98,9 +97,8 @@ export class TestComponentType extends BaseTest {
 
   /** Удалить тип компонента. */
   async testDeleteComponentType(): Promise<void> {
-    await allure.description(`Баг: при выборе значения в combobox'е иногда значение не сохраняется. Удалить тип 
-компонента.`);
-    await allure.suite(`Тип компонента.`);
+    await allure.description(`Удалить тип компонента.`);
+    await allure.suite(`Удалить тип компонента.`);
     await allure.allureId("1521321");
     await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1521321", "TestCase 1521321");
     await allure.link(
@@ -146,9 +144,8 @@ export class TestComponentType extends BaseTest {
 
   /** Изменить тип компонента. */
   async testChangeComponentType(): Promise<void> {
-    await allure.description(`Баг: при выборе значения в combobox'е иногда значение не сохраняется. Изменить тип 
-компонента.`);
-    await allure.suite(`Тип компонента.`);
+    await allure.description(`Изменить тип компонента.`);
+    await allure.suite(`Изменить тип компонента.`);
     await allure.allureId("1521320");
     await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1521320", "TestCase 1521320");
     await allure.link(
@@ -211,7 +208,7 @@ export class TestComponentType extends BaseTest {
   /** Тип компонента, значение по умолчанию. */
   public async testComponentTypeDefaultValue(): Promise<void> {
     await allure.description(`Тип компонента, значение по умолчанию.`);
-    await allure.suite(`Тип компонента.`);
+    await allure.suite(`Тип компонента, значение по умолчанию.`);
     await allure.allureId("1513302");
     await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1513302", "TestCase 1513302");
     await allure.link(

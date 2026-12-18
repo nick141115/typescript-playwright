@@ -107,7 +107,7 @@ export class TestComponentConfiguration extends BaseTest {
   /** Конфигурация компонента, посмотреть сведения (все вкладки). */
   async testComponentConfigurationViewDetailsAllTabs(): Promise<void> {
     await allure.description(`Конфигурация компонента, посмотреть сведения (все вкладки).`);
-    await allure.suite(`Конфигурация компонента.`);
+    await allure.suite(`Конфигурация компонента, посмотреть сведения (все вкладки).`);
     await allure.allureId("1565464");
     await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1565464", "TestCase 1565464");
     await allure.link(

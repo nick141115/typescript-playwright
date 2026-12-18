@@ -8,7 +8,6 @@ import { Versions } from "../../src/constants/versions";
 import { Components } from "../../src/constants/components";
 import { Lists } from "../../src/constants/lists";
 import { Assemblies } from "../../src/constants/assemblies";
-import * as allure from "allure-js-commons";
 
 /** Паспорт продукта. */
 export class TestProductPassport extends BaseTest {
@@ -221,8 +220,6 @@ export class TestProductPassport extends BaseTest {
 
   /** Паспорт продукта, вкладка 'Компонентный состав', фильтр 'Статус согласования'. */
   async testProductPassportComponentCompositionTabFilterApprovalStatus(): Promise<void> {
-    await allure.description(`Баг: Текст 'Всего [любое число] компонент(а/ов)' не отображается на странице.`);
-
     // 1. Предусловие: Пользователь с правами редактирования и чтения паспортов продуктов и компонентов авторизован
     // в сервисе. Открыт реестр продуктов, выбран продукт и открыт его паспорт на вкладке 'Компонентный состав',
     // открыт блок фильтра
@@ -279,8 +276,6 @@ export class TestProductPassport extends BaseTest {
 
   /** Паспорт продукта, вкладка 'Компонентный состав', фильтр 'Зона техрадара'. */
   async testProductPassportComponentCompositionTabFilterTechnicalRadarArea(): Promise<void> {
-    await allure.description(`Баг: Текст 'Всего [любое число] компонент(а/ов)' не отображается на странице.`);
-
     const firstValues: string[] = [
       " ",
       Components.BONNIE_PLUS_PLUS,

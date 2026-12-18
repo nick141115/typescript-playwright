@@ -14,7 +14,7 @@ export class TestComponentRegistry extends BaseTest {
   /** Реестр компонентов, отображение. */
   public async testComponentRegistryDisplay(): Promise<void> {
     await allure.description(`Реестр компонентов, отображение.`);
-    await allure.suite(`Реестр компонентов.`);
+    await allure.suite(`Реестр компонентов, отображение.`);
     await allure.allureId("1513491");
     await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1513491", "TestCase 1513491");
     await allure.link(
@@ -124,7 +124,7 @@ export class TestComponentRegistry extends BaseTest {
   /** Реестр компонентов, фильтр 'Верифицированная версия', отображение. */
   public async testComponentRegistryFilterVerifiedVersionDisplay(): Promise<void> {
     await allure.description(`Реестр компонентов, фильтр 'Верифицированная версия', отображение.`);
-    await allure.suite(`Реестр компонентов.`);
+    await allure.suite(`Реестр компонентов, фильтр 'Верифицированная версия', отображение.`);
     await allure.allureId("1536276");
     await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1536276", "TestCase 1536276");
     await allure.link(
@@ -201,7 +201,7 @@ export class TestComponentRegistry extends BaseTest {
   /** Реестр компонентов, блок фильтра, отображение. */
   public async testComponentRegistryFilterBlockDisplay(): Promise<void> {
     await allure.description(`Реестр компонентов, блок фильтра, отображение.`);
-    await allure.suite(`Реестр компонентов.`);
+    await allure.suite(`Реестр компонентов, блок фильтра, отображение.`);
     await allure.allureId("1565480");
     await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1565480", "TestCase 1565480");
     await allure.link(
@@ -250,7 +250,7 @@ export class TestComponentRegistry extends BaseTest {
   /** Реестр компонентов, фильтр 'Зона техрадара'. */
   public async testComponentRegistryFilterTechnicalRadarArea(): Promise<void> {
     await allure.description(`Реестр компонентов, фильтр 'Зона техрадара'.`);
-    await allure.suite(`Реестр компонентов.`);
+    await allure.suite(`Реестр компонентов, фильтр 'Зона техрадара'.`);
     await allure.allureId("1565481");
     await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1565481", "TestCase 1565481");
     await allure.link(
@@ -348,7 +348,7 @@ export class TestComponentRegistry extends BaseTest {
   /** Реестр компонентов, вкладка 'Избранное', нет избранного. */
   public async testComponentRegistryFavoritesTabNoFavorites(): Promise<void> {
     await allure.description(`Реестр компонентов, вкладка 'Избранное', нет избранного.`);
-    await allure.suite(`Реестр компонентов.`);
+    await allure.suite(`Реестр компонентов, вкладка 'Избранное', нет избранного.`);
     await allure.allureId("1567145");
     await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1567145", "TestCase 1567145");
     await allure.link(
@@ -380,7 +380,7 @@ export class TestComponentRegistry extends BaseTest {
   /** Поиск компонента, невалидные данные. */
   public async testComponentSearchInvalidData(): Promise<void> {
     await allure.description(`Поиск компонента, невалидные данные.`);
-    await allure.suite(`Реестр компонентов.`);
+    await allure.suite(`Поиск компонента, невалидные данные.`);
     await allure.allureId("1513326");
     await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1513326", "TestCase 1513326");
     await allure.link(
@@ -406,7 +406,7 @@ export class TestComponentRegistry extends BaseTest {
   /** Поиск компонента, валидные данные. */
   public async testComponentSearchValidData(): Promise<void> {
     await allure.description(`Поиск компонента, валидные данные.`);
-    await allure.suite(`Реестр компонентов.`);
+    await allure.suite(`Поиск компонента, валидные данные.`);
     await allure.allureId("1513325");
     await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1513325", "TestCase 1513325");
     await allure.link(
@@ -471,7 +471,7 @@ export class TestComponentRegistry extends BaseTest {
   /** Реестр компонентов, переход по ссылкам. */
   public async testComponentRegistryClickingOnLinks(): Promise<void> {
     await allure.description(`Реестр компонентов, переход по ссылкам.`);
-    await allure.suite(`Реестр компонентов.`);
+    await allure.suite(`Реестр компонентов, переход по ссылкам.`);
     await allure.allureId("1567144");
     await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1567144", "TestCase 1567144");
     await allure.link(

@@ -8,7 +8,8 @@ export class TestVerifiedVersionAttribute extends BaseTest {
   public async testVerifiedVersionAttributeDisplay(): Promise<void> {
     await allure.description(`Атрибут 'Верифицированная версия', отображение в паспорте компонента/версии 
 компонента/пакете компонента.`);
-    await allure.suite(`Атрибут 'Верифицированная версия'.`);
+    await allure.suite(`Атрибут 'Верифицированная версия', отображение в паспорте компонента/версии 
+компонента/пакете компонента.`);
     await allure.allureId("1567178");
     await allure.tms("https://tfs.example.ru/tfs/exampletc1/DEP_PMO/_workitems/edit/1567178", "TestCase 1567178");
     await allure.link(
